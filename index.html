@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maxim Boileau — Portfolio Cybersécurité</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">MB<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#experience">Expériences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#education">Formation</a></li>
+    <li><a href="#extras">Veille</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Disponible — Alternance sept. 2026</div>
+    <h1 class="hero-name">Maxim<br><span class="accent">Boileau</span></h1>
+    <p class="hero-title">Étudiant BTS SIO SISR · Cybersécurité & Réseaux</p>
+    <p class="hero-desc">Passionné par la sécurité offensive et défensive, je construis mon parcours vers l'ingénierie en cybersécurité avec une double culture développement et infrastructure.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Me contacter →</a>
+      <a href="#projects" class="btn-ghost">Voir les projets</a>
+      <a href="docs/CV_Maxim_Boileau.pdf.pdf" target="_blank" class="btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Télécharger le CV
+      </a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Stages réalisés</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Techno maîtrisées</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">B2+</div>
+      <div class="stat-label">Anglais technique</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">// 01</span>
+    <h2 class="section-title">À propos</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Étudiant en <strong>BTS SIO option SISR</strong> à Saint-Maur-des-Fossés (94), je me spécialise dans l'administration des systèmes, des réseaux et la cybersécurité.</p>
+      <p>Mon parcours est marqué par une <strong>reconversion volontaire</strong> : j'ai débuté en option SLAM (développement logiciel), acquérant une solide culture du code, avant de me recentrer vers ma vraie passion — la <strong>sécurité des infrastructures</strong>. Cette double culture dev + infra est aujourd'hui un atout distinctif.</p>
+      <p>Mon objectif : intégrer un <strong>Bachelor Cybersécurité en alternance</strong> pour évoluer vers des missions d'ingénierie en sécurité, avec une appétence particulière pour les <strong>tests d'intrusion</strong> et l'audit de sécurité.</p>
+      <div class="about-info">
+        <div class="info-row"><span class="info-label">Localisation</span><span class="info-val">Saint-Maur-des-Fossés, 94</span></div>
+        <div class="info-row"><span class="info-label">Formation</span><span class="info-val">BTS SIO SISR — 2024/2026</span></div>
+        <div class="info-row"><span class="info-label">Recherche</span><span class="info-val">Alternance — Septembre 2026</span></div>
+        <div class="info-row"><span class="info-label">Anglais</span><span class="info-val">Courant — B2+</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="about-card">
+        <div class="about-card-title">// Objectif</div>
+        <div class="objective-text">Ingénieur en cybersécurité — spécialisation pentest & audit</div>
+        <div class="about-card-title" style="margin-top:24px">// Écoles visées</div>
+        <div class="target-schools">
+          <div class="school-item">EFREI Paris — Bachelor Cybersécurité</div>
+          <div class="school-item">PST&B — LP ASSR (UPEC)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: linear-gradient(180deg, transparent, rgba(0,212,255,.02), transparent); max-width:100%; padding: 100px 0;">
+<div style="max-width:1100px; margin:0 auto; padding:0 48px;">
+  <div class="section-header reveal">
+    <span class="section-num">// 02</span>
+    <h2 class="section-title">Compétences</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-category reveal">
+      <div class="skill-cat-title">Systèmes & Réseaux</div>
+      <div class="skill-items">
+        <div class="skill-item"><div class="skill-name"><span>Linux (Debian/Ubuntu)</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+        <div class="skill-item"><div class="skill-name"><span>Windows Server</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+        <div class="skill-item"><div class="skill-name"><span>Cisco (routage/switching)</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-w="70"></div></div></div>
+        <div class="skill-item"><div class="skill-name"><span>Active Directory</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-w="70"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-category reveal">
+      <div class="skill-cat-title">Sécurité</div>
+      <div class="skill-items">
+        <div class="skill-item"><div class="skill-name"><span>Pare-feu (pfSense/iptables)</span><span class="skill-pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-w="65"></div></div></div>
+        <div class="skill-item"><div class="skill-name"><span>VPN (OpenVPN/WireGuard)</span><span class="skill-pct">60%</span></div><div class="skill-bar"><div class="skill-fill" data-w="60"></div></div></div>
+        <div class="skill-item"><div class="skill-name"><span>Virtualisation (VMware)</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+        <div class="skill-item"><div class="skill-name"><span>SIEM (notions)</span><span class="skill-pct">30%</span></div><div class="skill-bar"><div class="skill-fill" data-w="30"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-category reveal">
+      <div class="skill-cat-title">Développement</div>
+      <div class="skill-items">
+        <div class="skill-item"><div class="skill-name"><span>Node.js</span><span class="skill-pct">60%</span></div><div class="skill-bar"><div class="skill-fill" data-w="60"></div></div></div>
+        <div class="skill-item"><div class="skill-name"><span>API REST / GraphQL</span><span class="skill-pct">55%</span></div><div class="skill-bar"><div class="skill-fill" data-w="55"></div></div></div>
+        <div class="skill-item"><div class="skill-name"><span>Bash / PowerShell</span><span class="skill-pct">55%</span></div><div class="skill-bar"><div class="skill-fill" data-w="55"></div></div></div>
+        <div class="skill-item"><div class="skill-name"><span>Python (notions)</span><span class="skill-pct">35%</span></div><div class="skill-bar"><div class="skill-fill" data-w="35"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">// 03</span>
+    <h2 class="section-title">Expériences</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div class="timeline-role">Stagiaire technicien développeur</div>
+          <div class="timeline-period">Nov. 2024 — Jan. 2025</div>
+        </div>
+        <div class="timeline-company">Crédit Mutuel Arkéa · Brest (29)</div>
+        <ul class="timeline-bullets">
+          <li>Création d'un script Node.js interrogeant les API REST et GraphQL de Jira et GitLab pour générer des fichiers JSON de suivi de version</li>
+          <li>Extraction et traitement de données structurées (components, flavors, EFS, FixVersion)</li>
+          <li>Intégration des API avec gestion du proxy en environnement bancaire sécurisé</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">API REST</span>
+          <span class="tag">GraphQL</span>
+          <span class="tag">Jira</span>
+          <span class="tag">GitLab</span>
+          <span class="tag">JSON</span>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div class="timeline-role">Stagiaire intégrateur web</div>
+          <div class="timeline-period">Mai — Juin 2024</div>
+        </div>
+        <div class="timeline-company">Rnco Digital · Remote</div>
+        <ul class="timeline-bullets">
+          <li>Participation à la conception et à la mise en page de sites vitrines via WordPress</li>
+          <li>Personnalisation de thèmes, intégration de contenus (textes, images, icônes)</li>
+          <li>Tests et corrections pour assurer la compatibilité multi-support (PC, mobile, tablette)</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="tag">WordPress</span>
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">Responsive</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: linear-gradient(180deg, transparent, rgba(0,212,255,.02), transparent); max-width:100%; padding:100px 0;">
+<div style="max-width:1100px; margin:0 auto; padding:0 48px;">
+  <div class="section-header reveal">
+    <span class="section-num">// 04</span>
+    <h2 class="section-title">Projets</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-status"><div class="dot"></div>En cours</div>
+      <div class="project-title">Cisco Intro to Cybersecurity</div>
+      <p class="project-desc">Préparation à la certification Cisco Introduction to Cybersecurity via NetAcad. Couverture des fondamentaux de la sécurité réseau, des menaces et des défenses.</p>
+      <div class="project-tech">
+        <span class="tag">Cisco</span><span class="tag">NetAcad</span><span class="tag">Certification</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-status"><div class="dot"></div>En cours</div>
+      <div class="project-title">TryHackMe — Pre-Security</div>
+      <p class="project-desc">Parcours pratique d'introduction à la cybersécurité : fondamentaux réseau, Linux, sécurité web et premiers concepts offensifs.</p>
+      <div class="project-tech">
+        <span class="tag">TryHackMe</span><span class="tag">Linux</span><span class="tag">Réseau</span><span class="tag">CTF</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-status wip"><div class="dot"></div>À venir</div>
+      <div class="project-title">Homelab — Infrastructure virtuelle</div>
+      <p class="project-desc">Mise en place d'un environnement de test virtualisé : Active Directory, pare-feu pfSense, serveurs Linux/Windows, VPN. Objectif : simuler une infrastructure d'entreprise réelle.</p>
+      <div class="project-tech">
+        <span class="tag">VMware</span><span class="tag">pfSense</span><span class="tag">Active Directory</span><span class="tag">VPN</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-status wip"><div class="dot"></div>BTS — Projet</div>
+      <div class="project-title">Script Node.js — Arkéa</div>
+      <p class="project-desc">Développement d'un script d'automatisation interrogeant les API Jira et GitLab pour générer des fichiers JSON de suivi de version en environnement bancaire.</p>
+      <div class="project-tech">
+        <span class="tag">Node.js</span><span class="tag">REST API</span><span class="tag">GraphQL</span><span class="tag">JSON</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-num">// 05</span>
+    <h2 class="section-title">Formation</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-period">2024 — 2026 · En cours</div>
+      <div class="edu-degree">BTS SIO — option SISR</div>
+      <div class="edu-school">Saint-Maur-des-Fossés (94)</div>
+      <ul class="edu-bullets">
+        <li>Administration Linux / Windows Server</li>
+        <li>Sécurité réseau : pare-feu, VPN, accès</li>
+        <li>Virtualisation VMware / VirtualBox</li>
+        <li>Réseaux Cisco : routage, switching, VLAN</li>
+        <li>Active Directory & GPO</li>
+      </ul>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-period">2024 · Reconversion</div>
+      <div class="edu-degree">BTS SIO — option SLAM</div>
+      <div class="edu-school">Démarrage avant reconversion vers SISR</div>
+      <ul class="edu-bullets">
+        <li>Développement logiciel (Node.js, JS)</li>
+        <li>API REST et GraphQL</li>
+        <li>Base de données et modélisation</li>
+        <li>Méthodes agiles, versioning Git</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VEILLE & E6 -->
+<section id="extras" style="background: linear-gradient(180deg, transparent, rgba(0,212,255,.02), transparent); max-width:100%; padding:100px 0;">
+<div style="max-width:1100px; margin:0 auto; padding:0 48px;">
+  <div class="section-header reveal">
+    <span class="section-num">// 06</span>
+    <h2 class="section-title">Veille &amp; E6</h2>
+    <div class="section-line"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+    <a href="veille.html" style="text-decoration:none;" class="reveal">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:36px;transition:all .3s;position:relative;overflow:hidden;" onmouseover="this.style.borderColor='var(--border2)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='translateY(0)'">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent)"></div>
+        <div style="font-size:11px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;font-family:var(--mono);">// Veille technologique</div>
+        <div style="font-family:var(--display);font-size:22px;font-weight:700;color:var(--text);margin-bottom:12px;letter-spacing:-1px;">Pentest &amp; outils offensifs</div>
+        <p style="color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:20px;">Exploration de l'écosystème Kali Linux, méthodologies de tests d'intrusion et cadre légal du pentest éthique.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;"><span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">Metasploit</span><span class="tag">OWASP</span></div>
+        <span style="font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;">Lire la veille &rarr;</span>
+      </div>
+    </a>
+    <a href="projets_e6.html" style="text-decoration:none;" class="reveal">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:36px;transition:all .3s;position:relative;overflow:hidden;" onmouseover="this.style.borderColor='var(--border2)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='translateY(0)'">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--amber),transparent)"></div>
+        <div style="font-size:11px;color:var(--amber);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;font-family:var(--mono);">// Projets E6 &mdash; BTS SIO SISR</div>
+        <div style="font-family:var(--display);font-size:22px;font-weight:700;color:var(--text);margin-bottom:12px;letter-spacing:-1px;">AD DS &amp; GLPI</div>
+        <p style="color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:20px;">Documentation technique complète du déploiement Active Directory Domain Services et de la mise en place de GLPI.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;"><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">GLPI</span><span class="tag">Linux</span></div>
+        <span style="font-size:12px;color:var(--amber);letter-spacing:1px;text-transform:uppercase;">Voir les projets &rarr;</span>
+      </div>
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="contact-pre">// Travaillons ensemble</div>
+    <h2 class="contact-title">Prenons contact</h2>
+    <p class="contact-sub">Je suis à la recherche d'une alternance en cybersécurité pour septembre 2026 en Île-de-France. N'hésitez pas à me contacter pour échanger sur votre projet ou votre formation.</p>
+    <div class="contact-links">
+      <a href="docs/CV_Maxim_Boileau.pdf.pdf" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        CV
+      </a>
+      <a href="https://mail.google.com/mail/?view=cm&to=boileaumaxim94@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Email
+      </a>
+      <a href="https://linkedin.com/in/maxim-boileau" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/ton-username" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Maxim Boileau</span>
+  <span style="color:var(--border2)">Construit avec HTML · CSS · JS — hébergé sur GitHub Pages</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

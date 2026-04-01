@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veille Technologique — Ransomwares | Maxim Boileau</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="veille.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">MB<span>.</span></a>
+  <a href="index.html" class="nav-back">← Retour au portfolio</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">Veille technologique · 2025</div>
+  <h1 class="hero-title">Ransomwares &<br><span>cybersécurité défensive</span></h1>
+  <p class="hero-sub">Analyse des logiciels de rançon : fonctionnement technique, attaques emblématiques, stratégies de protection et recommandations ANSSI pour sécuriser les infrastructures.</p>
+  <div class="hero-meta">
+    <div class="meta-item"><div class="meta-dot"></div>Cybersécurité défensive</div>
+    <div class="meta-item"><div class="meta-dot" style="background:var(--amber)"></div>Mise à jour : 2025</div>
+    <div class="meta-item"><div class="meta-dot" style="background:var(--accent)"></div>Lecture : ~10 min</div>
+  </div>
+</div>
+
+<div class="content">
+  <div class="layout">
+
+    <!-- TOC -->
+    <div class="toc reveal">
+      <div class="toc-title">Sommaire</div>
+      <ul class="toc-list">
+        <li><a href="#intro">Introduction</a></li>
+        <li><a href="#fonctionnement">Fonctionnement</a></li>
+        <li><a href="#exemples">Attaques célèbres</a></li>
+        <li><a href="#protection">Moyens de protection</a></li>
+        <li><a href="#legal">Cadre légal & ANSSI</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ul>
+    </div>
+
+    <div>
+
+      <!-- INTRO -->
+      <div class="article-section reveal">
+        <a class="section-anchor" id="intro"></a>
+        <div class="article-num">// 01</div>
+        <h2 class="article-title">Introduction & définition</h2>
+        <div class="article-body">
+          <p>Un <strong>ransomware</strong> (ou rançongiciel en français) est un logiciel malveillant qui chiffre les fichiers d'une victime et exige le paiement d'une rançon en échange de la clé de déchiffrement. C'est aujourd'hui l'une des cybermenaces les plus dévastatrices pour les entreprises, les hôpitaux et les collectivités.</p>
+          <p>Les ransomwares ne sont pas nouveaux — le premier cas documenté remonte à <strong>1989</strong> avec le "AIDS Trojan" distribué sur disquette. Mais c'est à partir de <strong>2013</strong>, avec l'essor des cryptomonnaies (Bitcoin, Monero) permettant des paiements anonymes, que les attaques ont explosé en nombre et en sophistication.</p>
+          <p>Selon l'ANSSI, les ransomwares représentent la <strong>première menace cybercriminelle</strong> en France. En 2023, des centaines d'organisations françaises ont été touchées, des PME aux hôpitaux publics, causant des pertes financières et opérationnelles considérables.</p>
+          <div class="callout">
+            <strong>Chiffre clé :</strong> Le coût moyen d'une attaque par ransomware pour une entreprise française dépasse <strong>1,5 million d'euros</strong> en 2024, en prenant en compte l'arrêt de l'activité, la restauration des systèmes et les éventuelles amendes RGPD.
+          </div>
+        </div>
+      </div>
+
+      <!-- FONCTIONNEMENT -->
+      <div class="article-section reveal">
+        <a class="section-anchor" id="fonctionnement"></a>
+        <div class="article-num">// 02</div>
+        <h2 class="article-title">Fonctionnement technique</h2>
+        <div class="article-body">
+          <p>Une attaque par ransomware se déroule en plusieurs phases bien définies. Comprendre ce mécanisme est essentiel pour mettre en place des défenses efficaces.</p>
+
+          <div class="phases">
+            <div class="phase-item">
+              <div class="phase-num">01</div>
+              <div class="phase-content">
+                <div class="phase-name">Infection initiale</div>
+                <div class="phase-desc">Le malware pénètre le système via un email de phishing (pièce jointe piégée, lien malveillant), l'exploitation d'une vulnérabilité (RDP exposé, faille non patchée) ou un accès VPN compromis. C'est le vecteur d'entrée le plus courant.</div>
+                <div class="phase-tools">Vecteurs : Phishing, RDP, VPN, supply chain</div>
+              </div>
+            </div>
+            <div class="phase-item">
+              <div class="phase-num">02</div>
+              <div class="phase-content">
+                <div class="phase-name">Reconnaissance & mouvement latéral</div>
+                <div class="phase-desc">Une fois dans le réseau, l'attaquant cartographie l'infrastructure (Active Directory, partages réseau, sauvegardes). Il élève ses privilèges et se propage sur d'autres machines pour maximiser l'impact avant de déclencher le chiffrement.</div>
+                <div class="phase-tools">Outils : BloodHound, Mimikatz, PsExec</div>
+              </div>
+            </div>
+            <div class="phase-item">
+              <div class="phase-num">03</div>
+              <div class="phase-content">
+                <div class="phase-name">Exfiltration des données</div>
+                <div class="phase-desc">Les ransomwares modernes pratiquent la <strong>double extorsion</strong> : avant de chiffrer, ils volent les données sensibles. Si la victime refuse de payer, l'attaquant menace de les publier sur un site Tor ("leak site").</div>
+                <div class="phase-tools">Technique : Double extorsion (chiffrement + fuite)</div>
+              </div>
+            </div>
+            <div class="phase-item">
+              <div class="phase-num">04</div>
+              <div class="phase-content">
+                <div class="phase-name">Chiffrement des fichiers</div>
+                <div class="phase-desc">Le ransomware chiffre les fichiers avec des algorithmes asymétriques robustes (<strong>AES-256</strong> pour le contenu, <strong>RSA-2048</strong> pour chiffrer la clé AES). Sans la clé privée détenue par l'attaquant, le déchiffrement est mathématiquement impossible.</div>
+                <div class="phase-tools">Algorithmes : AES-256, RSA-2048, ChaCha20</div>
+              </div>
+            </div>
+            <div class="phase-item">
+              <div class="phase-num">05</div>
+              <div class="phase-content">
+                <div class="phase-name">Demande de rançon</div>
+                <div class="phase-desc">Un message s'affiche sur les postes infectés avec les instructions de paiement (généralement en cryptomonnaie). Le montant varie de quelques milliers d'euros pour une PME à plusieurs millions pour un grand groupe ou un hôpital.</div>
+                <div class="phase-tools">Paiement : Bitcoin, Monero (anonymat renforcé)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout warn">
+            <strong>Important :</strong> Payer la rançon ne garantit pas la récupération des données. Dans 30 % des cas, les victimes ne reçoivent pas de clé de déchiffrement valide après paiement. Le paiement finance également les futures attaques.
+          </div>
+        </div>
+      </div>
+
+      <!-- EXEMPLES -->
+      <div class="article-section reveal">
+        <a class="section-anchor" id="exemples"></a>
+        <div class="article-num">// 03</div>
+        <h2 class="article-title">Attaques célèbres</h2>
+        <div class="article-body">
+          <p>Plusieurs attaques majeures ont marqué l'histoire des ransomwares et illustrent concrètement leur impact sur des organisations réelles.</p>
+
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-icon">💀</div>
+              <div class="tool-name">WannaCry</div>
+              <div class="tool-cat">Mai 2017 — Mondial</div>
+              <div class="tool-desc">Exploite la faille Windows <strong>EternalBlue</strong> (NSA). Se propage automatiquement sans action utilisateur. 200 000 machines infectées dans 150 pays en 72h. Renault, NHS britannique, Telefónica touchés. Dégâts estimés à <strong>4 milliards de dollars</strong>.</div>
+              <div class="tool-tags"><span class="tag danger">Worm</span><span class="tag">SMBv1</span><span class="tag">EternalBlue</span></div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon">🔒</div>
+              <div class="tool-name">LockBit</div>
+              <div class="tool-cat">2019 — présent</div>
+              <div class="tool-desc">Le groupe de ransomware-as-a-service (RaaS) le plus actif au monde. Fonctionne comme une franchise : des affiliés paient pour utiliser le logiciel. A touché La Poste Mobile (2022), Boeing, ICBC. Rançons allant jusqu'à <strong>80 millions de dollars</strong>.</div>
+              <div class="tool-tags"><span class="tag danger">RaaS</span><span class="tag">Double extorsion</span></div>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon">🏥</div>
+              <div class="tool-name">CHU Corbeil-Essonnes</div>
+              <div class="tool-cat">Août 2022 — France</div>
+              <div class="tool-desc">Attaque du groupe <strong>PYSA</strong> contre l'hôpital sud-francilien. Paralysie totale du système d'information pendant plusieurs semaines. Transfert de patients, retour au papier. Données de patients publiées après refus de payer la rançon de <strong>10 millions de dollars</strong>.</div>
+              <div class="tool-tags"><span class="tag danger">Secteur santé</span><span class="tag">PYSA</span></div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>Tendance 2024 :</strong> Les attaques ciblent de plus en plus les <strong>infrastructures critiques</strong> (hôpitaux, collectivités, énergie) car leur besoin de continuité de service les rend plus enclines à payer rapidement la rançon.
+          </div>
+        </div>
+      </div>
+
+      <!-- PROTECTION -->
+      <div class="article-section reveal">
+        <a class="section-anchor" id="protection"></a>
+        <div class="article-num">// 04</div>
+        <h2 class="article-title">Moyens de protection</h2>
+        <div class="article-body">
+          <p>La protection contre les ransomwares repose sur une approche en profondeur (<strong>defense in depth</strong>) : aucune mesure seule ne suffit, c'est la combinaison de plusieurs couches qui garantit la résilience.</p>
+
+          <div class="phases">
+            <div class="phase-item">
+              <div class="phase-num">💾</div>
+              <div class="phase-content">
+                <div class="phase-name">Sauvegardes — Règle 3-2-1</div>
+                <div class="phase-desc">Conserver <strong>3 copies</strong> des données, sur <strong>2 supports différents</strong> (disque local + NAS par ex.), dont <strong>1 hors site</strong> ou déconnectée (air gap). Les sauvegardes doivent être testées régulièrement — une sauvegarde non testée n'est pas fiable.</div>
+                <div class="phase-tools">Outils : Veeam, Bacula, Windows Server Backup</div>
+              </div>
+            </div>
+            <div class="phase-item">
+              <div class="phase-num">🛡️</div>
+              <div class="phase-content">
+                <div class="phase-name">GPO et durcissement Active Directory</div>
+                <div class="phase-desc">Appliquer le <strong>principe du moindre privilège</strong> : les utilisateurs ne doivent avoir accès qu'aux ressources nécessaires. Désactiver les protocoles obsolètes (SMBv1, NTLMv1), restreindre PowerShell, bloquer les macros Office via GPO.</div>
+                <div class="phase-tools">Mesures : GPO, tiering AD, LAPS, AppLocker</div>
+              </div>
+            </div>
+            <div class="phase-item">
+              <div class="phase-num">🔄</div>
+              <div class="phase-content">
+                <div class="phase-name">Mises à jour et gestion des patches</div>
+                <div class="phase-desc">WannaCry exploitait une faille corrigée 2 mois avant l'attaque. Mettre à jour rapidement les OS, applications et équipements réseau est essentiel. Utiliser un outil de gestion centralisée des patches (WSUS, SCCM) et surveiller les CVE critiques.</div>
+                <div class="phase-tools">Outils : WSUS, SCCM, Ivanti Patch</div>
+              </div>
+            </div>
+            <div class="phase-item">
+              <div class="phase-num">👥</div>
+              <div class="phase-content">
+                <div class="phase-name">Sensibilisation des utilisateurs</div>
+                <div class="phase-desc">Le facteur humain reste le principal vecteur d'infection. Former les collaborateurs à reconnaître un email de phishing, ne pas ouvrir les pièces jointes inattendues et signaler les comportements suspects. Des campagnes de faux phishing permettent de mesurer le niveau de vigilance.</div>
+                <div class="phase-tools">Plateformes : Proofpoint, KnowBe4, ANSSI SecNumAcadémie</div>
+              </div>
+            </div>
+            <div class="phase-item">
+              <div class="phase-num">🔍</div>
+              <div class="phase-content">
+                <div class="phase-name">Détection et réponse (EDR/SIEM)</div>
+                <div class="phase-desc">Un <strong>EDR</strong> (Endpoint Detection & Response) surveille les comportements suspects sur les postes en temps réel et peut stopper un chiffrement en cours. Un <strong>SIEM</strong> centralise les logs pour détecter des signaux faibles d'intrusion avant le déclenchement du ransomware.</div>
+                <div class="phase-tools">Outils : Microsoft Defender for Endpoint, Splunk, Wazuh</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEGAL -->
+      <div class="article-section reveal">
+        <a class="section-anchor" id="legal"></a>
+        <div class="article-num">// 05</div>
+        <h2 class="article-title">Cadre légal & recommandations ANSSI</h2>
+        <div class="article-body">
+          <p>En France, les ransomwares sont encadrés par plusieurs textes légaux et font l'objet de recommandations spécifiques de l'<strong>ANSSI</strong> (Agence Nationale de la Sécurité des Systèmes d'Information).</p>
+
+          <div class="callout warn">
+            <strong>Obligation légale :</strong> Depuis la <strong>loi LOPMI de 2023</strong>, les entreprises victimes d'une cyberattaque doivent déposer plainte auprès des autorités dans les <strong>72 heures</strong> pour pouvoir être remboursées par leur assurance cyber. Le paiement de rançon n'est pas interdit mais fortement déconseillé par l'État.
+          </div>
+
+          <p>L'<strong>ANSSI</strong> publie régulièrement des guides et alertes sur les ransomwares. Ses principales recommandations pour les organisations :</p>
+
+          <div class="phases">
+            <div class="phase-item">
+              <div class="phase-num">①</div>
+              <div class="phase-content">
+                <div class="phase-name">Préparer un PCA/PRA</div>
+                <div class="phase-desc">Mettre en place un <strong>Plan de Continuité d'Activité</strong> et un <strong>Plan de Reprise d'Activité</strong> documentés et testés régulièrement. Définir à l'avance les procédures de crise, les contacts d'urgence et les priorités de restauration.</div>
+              </div>
+            </div>
+            <div class="phase-item">
+              <div class="phase-num">②</div>
+              <div class="phase-content">
+                <div class="phase-name">Signaler l'incident</div>
+                <div class="phase-desc">En cas d'attaque, contacter l'ANSSI (pour les OIV/OSE), déposer plainte auprès du <strong>BL2C</strong> (Brigade de Lutte contre la Cybercriminalité), notifier la CNIL sous 72h si des données personnelles sont compromises (obligation RGPD).</div>
+              </div>
+            </div>
+            <div class="phase-item">
+              <div class="phase-num">③</div>
+              <div class="phase-content">
+                <div class="phase-name">Ne pas payer — isoler — restaurer</div>
+                <div class="phase-desc">Isoler immédiatement les machines infectées du réseau. Ne pas éteindre les serveurs (les logs sont précieux pour l'investigation). Contacter un prestataire PRIS (Prestataire de Réponse aux Incidents de Sécurité) référencé par l'ANSSI.</div>
+              </div>
+            </div>
+          </div>
+
+          <p>Le portail <strong>cybermalveillance.gouv.fr</strong> propose une assistance gratuite aux victimes, particuliers et entreprises, et met en relation avec des prestataires spécialisés en réponse à incident.</p>
+        </div>
+      </div>
+
+      <!-- SOURCES -->
+      <div class="article-section reveal">
+        <a class="section-anchor" id="sources"></a>
+        <div class="article-num">// 06</div>
+        <h2 class="article-title">Sources</h2>
+        <div class="sources">
+          <a href="https://www.cert.ssi.gouv.fr/cti/CERTFR-2020-CTI-001/" target="_blank" class="source-item">
+            <span class="source-num">01</span>
+            <div><div class="source-title">ANSSI — État de la menace rançongiciel</div><div class="source-url">cert.ssi.gouv.fr</div></div>
+          </a>
+          <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/ransomware-rancongiciel" target="_blank" class="source-item">
+            <span class="source-num">02</span>
+            <div><div class="source-title">Cybermalveillance.gouv.fr — Fiche ransomware</div><div class="source-url">cybermalveillance.gouv.fr</div></div>
+          </a>
+          <a href="https://www.ssi.gouv.fr/guide/les-bons-reflexes-en-cas-dintrusion-sur-un-systeme-dinformation/" target="_blank" class="source-item">
+            <span class="source-num">03</span>
+            <div><div class="source-title">ANSSI — Bons réflexes en cas d'intrusion</div><div class="source-url">ssi.gouv.fr</div></div>
+          </a>
+          <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000046738646" target="_blank" class="source-item">
+            <span class="source-num">04</span>
+            <div><div class="source-title">Loi LOPMI 2023 — Obligation de dépôt de plainte</div><div class="source-url">legifrance.gouv.fr</div></div>
+          </a>
+          <a href="https://www.cnil.fr/fr/les-violations-de-donnees-personnelles" target="_blank" class="source-item">
+            <span class="source-num">05</span>
+            <div><div class="source-title">CNIL — Violations de données et notification RGPD</div><div class="source-url">cnil.fr</div></div>
+          </a>
+          <a href="https://www.nomoreransom.org/fr/index.html" target="_blank" class="source-item">
+            <span class="source-num">06</span>
+            <div><div class="source-title">No More Ransom — Outils de déchiffrement gratuits</div><div class="source-url">nomoreransom.org</div></div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2025 Maxim Boileau</span>
+  <a href="index.html" style="color:var(--accent);text-decoration:none;font-size:12px;">← Retour au portfolio</a>
+</footer>
+
+<script src="veille.js"></script>
+</body>
+</html>

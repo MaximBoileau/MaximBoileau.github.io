@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projets E6 — AD DS & GLPI | Maxim Boileau</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="projets_e6.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">MB<span>.</span></a>
+  <a href="index.html" class="nav-back">← Retour au portfolio</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">Projets BTS SIO · Épreuve E6</div>
+  <h1 class="hero-title">Projets <span>E6</span></h1>
+  <p class="hero-sub">Documentation technique des projets réalisés dans le cadre du BTS SIO SISR : déploiement d'un Active Directory Domain Services et mise en place de GLPI.</p>
+</div>
+
+<div class="content">
+
+  <!-- TABS -->
+  <div class="project-tabs reveal">
+    <button class="tab-btn active" onclick="switchTab('adds')">
+      <div class="tab-dot"></div>
+      AD DS — Active Directory
+    </button>
+    <button class="tab-btn" onclick="switchTab('glpi')">
+      <div class="tab-dot" style="background:var(--amber)"></div>
+      GLPI — Gestion de parc
+    </button>
+  </div>
+
+  <!-- ══ PANEL AD DS ══ -->
+  <div class="project-panel active" id="panel-adds">
+
+    <div class="project-header reveal">
+      <div class="project-meta">
+        <span class="meta-tag accent">E6 — SISR</span>
+        <span class="meta-tag">Windows Server</span>
+        <span class="meta-tag">Infrastructure</span>
+        <span class="meta-tag">2024-2025</span>
+      </div>
+      <div class="project-name">Active Directory Domain Services</div>
+      <p class="project-desc">Déploiement et configuration d'un environnement Active Directory complet : création d'un domaine, gestion des utilisateurs, groupes, GPO et intégration de postes clients Windows.</p>
+      <div class="skills-covered">
+        <span class="skill-tag hi">Windows Server 2019</span>
+        <span class="skill-tag hi">Active Directory</span>
+        <span class="skill-tag hi">GPO</span>
+        <span class="skill-tag">DNS</span>
+        <span class="skill-tag">DHCP</span>
+        <span class="skill-tag">PowerShell</span>
+        <span class="skill-tag">Virtualisation</span>
+      </div>
+    </div>
+
+    <div class="doc-actions reveal">
+      <button class="doc-btn doc-btn-primary" onclick="toggleDoc('adds-doc')">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM6 20V4h5v7h7v9H6z"/></svg>
+        Consulter la documentation
+      </button>
+      <button class="doc-btn doc-btn-ghost" onclick="downloadDoc('adds')">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Télécharger le PDF
+      </button>
+    </div>
+
+    <!-- DOC VIEWER AD DS -->
+    <div class="doc-viewer" id="adds-doc">
+      <div class="doc-viewer-bar">
+        <span class="doc-viewer-title">// Documentation AD DS</span>
+        <button class="doc-close" onclick="toggleDoc('adds-doc')">×</button>
+      </div>
+      <div class="doc-content">
+        <h1>Déploiement Active Directory Domain Services</h1>
+
+        <h2>1. Présentation du projet</h2>
+        <p>Ce projet a pour objectif de mettre en place une infrastructure <strong>Active Directory Domain Services (AD DS)</strong> sous Windows Server 2019 dans un environnement virtualisé. L'AD DS permet de centraliser la gestion des utilisateurs, des ordinateurs et des ressources d'un réseau d'entreprise.</p>
+
+        <h2>2. Environnement technique</h2>
+        <table>
+          <tr><th>Composant</th><th>Détail</th></tr>
+          <tr><td>Hyperviseur</td><td>VMware Workstation / VirtualBox</td></tr>
+          <tr><td>Serveur</td><td>Windows Server 2019</td></tr>
+          <tr><td>Client</td><td>Windows 10 Pro</td></tr>
+          <tr><td>RAM serveur</td><td>4 Go minimum</td></tr>
+          <tr><td>Réseau</td><td>Host-only / NAT selon configuration</td></tr>
+        </table>
+
+        <h2>3. Installation du rôle AD DS</h2>
+        <div class="step"><div class="step-num">// Étape 1</div><strong>Prérequis :</strong> Configurer une adresse IP statique sur le serveur et définir un nom de machine cohérent.</div>
+        <div class="step"><div class="step-num">// Étape 2</div><strong>Installation du rôle :</strong> Via le Gestionnaire de serveur → Ajouter des rôles → Services AD DS.</div>
+        <div class="step"><div class="step-num">// Étape 3</div><strong>Promotion en contrôleur de domaine :</strong> Créer une nouvelle forêt et définir le nom de domaine (ex : <code>mondomaine.local</code>).</div>
+        <div class="step"><div class="step-num">// Étape 4</div><strong>Configuration DNS :</strong> Le rôle DNS est installé automatiquement avec AD DS. Vérifier la zone de recherche directe.</div>
+
+        <h2>4. Structure organisationnelle (OU)</h2>
+        <p>Une architecture en <strong>Unités Organisationnelles (OU)</strong> a été mise en place pour refléter la structure de l'entreprise :</p>
+        <ul>
+          <li>OU <code>Direction</code> — Comptes des dirigeants</li>
+          <li>OU <code>Informatique</code> — Techniciens et administrateurs</li>
+          <li>OU <code>Utilisateurs</code> — Employés standard</li>
+          <li>OU <code>Ordinateurs</code> — Postes joints au domaine</li>
+          <li>OU <code>Serveurs</code> — Serveurs membres</li>
+        </ul>
+
+        <h2>5. Gestion des GPO</h2>
+        <p>Les <strong>Group Policy Objects (GPO)</strong> permettent d'appliquer des paramètres de configuration à des utilisateurs ou ordinateurs du domaine :</p>
+        <ul>
+          <li>GPO <strong>Mot de passe</strong> : longueur minimale 10 caractères, complexité activée, historique 5 mots de passe</li>
+          <li>GPO <strong>Verrouillage écran</strong> : délai 10 min, déverrouillage par mot de passe</li>
+          <li>GPO <strong>Restriction logiciels</strong> : blocage de l'installation non autorisée</li>
+          <li>GPO <strong>Fond d'écran</strong> : personnalisation par département</li>
+        </ul>
+
+        <h2>6. Jonction au domaine (client Windows)</h2>
+        <pre><code># Vérification de la connectivité DNS
+nslookup mondomaine.local
+
+# Jonction au domaine via PowerShell
+Add-Computer -DomainName "mondomaine.local" -Restart</code></pre>
+
+        <h2>7. Résultats et compétences acquises</h2>
+        <p>Ce projet a permis de maîtriser le déploiement complet d'une infrastructure Active Directory, la gestion centralisée des identités, l'application de politiques de sécurité via GPO, et l'intégration de postes clients dans un domaine Windows.</p>
+      </div>
+    </div>
+
+    <!-- SCREENSHOTS AD DS -->
+    <div class="screenshots-section reveal">
+      <div class="screenshots-title">// Captures d'écran du projet</div>
+      <div class="screenshots-placeholder">
+        <div class="screenshot-slot" id="slot-adds-1">
+          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-adds-1')">
+          <div class="slot-icon">📸</div>
+          <div class="slot-label">Console AD DS<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+        </div>
+        <div class="screenshot-slot" id="slot-adds-2">
+          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-adds-2')">
+          <div class="slot-icon">📸</div>
+          <div class="slot-label">Gestion des GPO<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+        </div>
+        <div class="screenshot-slot" id="slot-adds-3">
+          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-adds-3')">
+          <div class="slot-icon">📸</div>
+          <div class="slot-label">Structure des OU<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+        </div>
+        <div class="screenshot-slot" id="slot-adds-4">
+          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-adds-4')">
+          <div class="slot-icon">📸</div>
+          <div class="slot-label">Jonction au domaine<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ PANEL GLPI ══ -->
+  <div class="project-panel" id="panel-glpi">
+
+    <div class="project-header reveal">
+      <div class="project-meta">
+        <span class="meta-tag accent">E6 — SISR</span>
+        <span class="meta-tag">Linux</span>
+        <span class="meta-tag">ITSM</span>
+        <span class="meta-tag">2024-2025</span>
+      </div>
+      <div class="project-name">GLPI — Gestion de parc informatique</div>
+      <p class="project-desc">Installation et configuration de GLPI (Gestionnaire Libre de Parc Informatique) sur un serveur Linux : gestion des assets, ticketing et inventaire automatisé avec FusionInventory.</p>
+      <div class="skills-covered">
+        <span class="skill-tag hi">Linux (Debian)</span>
+        <span class="skill-tag hi">GLPI</span>
+        <span class="skill-tag hi">Apache / MySQL</span>
+        <span class="skill-tag">FusionInventory</span>
+        <span class="skill-tag">PHP</span>
+        <span class="skill-tag">ITSM</span>
+        <span class="skill-tag">Ticketing</span>
+      </div>
+    </div>
+
+    <div class="doc-actions reveal">
+      <button class="doc-btn doc-btn-primary" onclick="toggleDoc('glpi-doc')">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM6 20V4h5v7h7v9H6z"/></svg>
+        Consulter la documentation
+      </button>
+      <button class="doc-btn doc-btn-ghost" onclick="downloadDoc('glpi')">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Télécharger le PDF
+      </button>
+    </div>
+
+    <!-- DOC VIEWER GLPI -->
+    <div class="doc-viewer" id="glpi-doc">
+      <div class="doc-viewer-bar">
+        <span class="doc-viewer-title">// Documentation GLPI</span>
+        <button class="doc-close" onclick="toggleDoc('glpi-doc')">×</button>
+      </div>
+      <div class="doc-content">
+        <h1>Installation et configuration de GLPI</h1>
+
+        <h2>1. Présentation du projet</h2>
+        <p><strong>GLPI</strong> (Gestionnaire Libre de Parc Informatique) est une solution open source de gestion de parc informatique et de helpdesk. Ce projet consiste à déployer GLPI sur un serveur Linux Debian avec une stack LAMP (Linux, Apache, MySQL, PHP).</p>
+
+        <h2>2. Environnement technique</h2>
+        <table>
+          <tr><th>Composant</th><th>Détail</th></tr>
+          <tr><td>OS Serveur</td><td>Debian 11 (Bullseye)</td></tr>
+          <tr><td>Serveur web</td><td>Apache 2.4</td></tr>
+          <tr><td>Base de données</td><td>MariaDB 10.5</td></tr>
+          <tr><td>Langage</td><td>PHP 8.1</td></tr>
+          <tr><td>Version GLPI</td><td>10.x</td></tr>
+        </table>
+
+        <h2>3. Installation de la stack LAMP</h2>
+        <pre><code># Mise à jour du système
+apt update && apt upgrade -y
+
+# Installation Apache, MariaDB, PHP
+apt install apache2 mariadb-server php php-mysql \
+  php-xml php-curl php-gd php-mbstring php-zip -y
+
+# Activation des services
+systemctl enable apache2 mariadb
+systemctl start apache2 mariadb</code></pre>
+
+        <h2>4. Configuration de la base de données</h2>
+        <pre><code># Sécurisation MariaDB
+mysql_secure_installation
+
+# Création de la base GLPI
+mysql -u root -p
+CREATE DATABASE glpidb CHARACTER SET utf8mb4;
+CREATE USER 'glpiuser'@'localhost' IDENTIFIED BY 'motdepasse';
+GRANT ALL PRIVILEGES ON glpidb.* TO 'glpiuser'@'localhost';
+FLUSH PRIVILEGES;</code></pre>
+
+        <h2>5. Installation de GLPI</h2>
+        <div class="step"><div class="step-num">// Étape 1</div>Télécharger l'archive GLPI depuis glpi-project.org et la décompresser dans <code>/var/www/html/glpi</code>.</div>
+        <div class="step"><div class="step-num">// Étape 2</div>Configurer les droits : <code>chown -R www-data:www-data /var/www/html/glpi</code></div>
+        <div class="step"><div class="step-num">// Étape 3</div>Créer un VirtualHost Apache pointant vers le répertoire GLPI.</div>
+        <div class="step"><div class="step-num">// Étape 4</div>Accéder à l'interface web (<code>http://[IP]/glpi</code>) et suivre l'assistant d'installation.</div>
+
+        <h2>6. Configuration du ticketing</h2>
+        <p>Après installation, GLPI a été configuré pour la gestion des tickets d'incident :</p>
+        <ul>
+          <li>Création des <strong>catégories de tickets</strong> (réseau, matériel, logiciel, accès)</li>
+          <li>Configuration des <strong>niveaux de priorité</strong> (très haute, haute, moyenne, basse)</li>
+          <li>Définition des <strong>techniciens assignés</strong> par catégorie</li>
+          <li>Mise en place des <strong>notifications email</strong> automatiques</li>
+          <li>Création du <strong>catalogue de services</strong></li>
+        </ul>
+
+        <h2>7. Inventaire avec FusionInventory</h2>
+        <p>Le plugin <strong>FusionInventory</strong> a été intégré pour automatiser l'inventaire du parc informatique : détection automatique des machines, remontée des informations matérielles et logicielles vers GLPI.</p>
+
+        <h2>8. Résultats et compétences acquises</h2>
+        <p>Ce projet a permis de maîtriser le déploiement d'une solution ITSM open source, la configuration d'une stack LAMP sous Linux, la gestion d'un système de ticketing et l'inventaire automatisé d'un parc informatique.</p>
+      </div>
+    </div>
+
+    <!-- SCREENSHOTS GLPI -->
+    <div class="screenshots-section reveal">
+      <div class="screenshots-title">// Captures d'écran du projet</div>
+      <div class="screenshots-placeholder">
+        <div class="screenshot-slot" id="slot-glpi-1">
+          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-glpi-1')">
+          <div class="slot-icon">📸</div>
+          <div class="slot-label">Dashboard GLPI<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+        </div>
+        <div class="screenshot-slot" id="slot-glpi-2">
+          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-glpi-2')">
+          <div class="slot-icon">📸</div>
+          <div class="slot-label">Gestion des tickets<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+        </div>
+        <div class="screenshot-slot" id="slot-glpi-3">
+          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-glpi-3')">
+          <div class="slot-icon">📸</div>
+          <div class="slot-label">Inventaire parc<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+        </div>
+        <div class="screenshot-slot" id="slot-glpi-4">
+          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-glpi-4')">
+          <div class="slot-icon">📸</div>
+          <div class="slot-label">Configuration<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <span>© 2025 Maxim Boileau</span>
+  <a href="index.html" style="color:var(--accent);text-decoration:none;font-size:12px;">← Retour au portfolio</a>
+</footer>
+
+<script src="projets_e6.js"></script>
+</body>
+</html>
