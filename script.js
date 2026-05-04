@@ -28,6 +28,16 @@ const observer = new IntersectionObserver(entries => {
 
 document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
 
+// ── SCRIPT VIEWER ──
+function toggleScript() {
+  const viewer = document.getElementById('scriptViewer');
+  const isOpen = viewer.classList.toggle('open');
+  const btn = document.querySelector('.script-toggle-btn');
+  btn.innerHTML = isOpen
+    ? '× Fermer le script'
+    : '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg> Voir le script';
+}
+
 // ── SKILL BARS ──
 const barObserver = new IntersectionObserver(entries => {
   entries.forEach(e => {

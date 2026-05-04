@@ -1,7 +1,7 @@
-function switchTab(id) {
+function switchTab(id, btn) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.project-panel').forEach(p => p.classList.remove('active'));
-  event.currentTarget.classList.add('active');
+  btn.classList.add('active');
   document.getElementById('panel-' + id).classList.add('active');
   document.querySelectorAll('.doc-viewer').forEach(d => d.classList.remove('open'));
 }
@@ -13,22 +13,22 @@ function toggleDoc(id) {
 }
 
 function downloadDoc(project) {
-  alert('💡 Pour activer le téléchargement, remplace cette fonction par un lien vers ton fichier PDF hébergé sur GitHub.\n\nEx : window.open("docs/' + project + '.pdf")');
+  const paths = { adds: 'docs/adds.pdf', glpi: 'docs/glpi.pdf' };
+  if (paths[project]) window.open(paths[project]);
 }
 
-function loadScreenshot(input, slotId) {
-  const file = input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const slot = document.getElementById(slotId);
-    let img = slot.querySelector('img');
-    if (!img) { img = document.createElement('img'); slot.appendChild(img); }
-    img.src = e.target.result;
-    slot.classList.add('slot-has-img');
-  };
-  reader.readAsDataURL(file);
+function openLightbox(img) {
+  document.getElementById('lightbox-img').src = img.src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
 const obs = new IntersectionObserver(
   e => e.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); }),

@@ -220,12 +220,115 @@
         <span class="tag">VMware</span><span class="tag">pfSense</span><span class="tag">Active Directory</span><span class="tag">VPN</span>
       </div>
     </div>
-    <div class="project-card reveal">
+    <div class="project-card reveal" style="overflow:visible;">
       <div class="project-status wip"><div class="dot"></div>BTS — Projet</div>
       <div class="project-title">Script Node.js — Arkéa</div>
       <p class="project-desc">Développement d'un script d'automatisation interrogeant les API Jira et GitLab pour générer des fichiers JSON de suivi de version en environnement bancaire.</p>
       <div class="project-tech">
         <span class="tag">Node.js</span><span class="tag">REST API</span><span class="tag">GraphQL</span><span class="tag">JSON</span>
+      </div>
+      <button class="script-toggle-btn" onclick="toggleScript()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+        Voir le script
+      </button>
+      <div class="script-viewer" id="scriptViewer">
+        <div class="script-viewer-bar">
+          <span class="script-viewer-title">// arke_version_tracker.js</span>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <a href="scripts/arke_version_tracker.js" download class="script-download">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+              Télécharger
+            </a>
+            <button class="script-close" onclick="toggleScript()">×</button>
+          </div>
+        </div>
+        <pre class="script-code"><code><span class="sc-comment">/**
+ * arke_version_tracker.js
+ * Script de suivi de version — Crédit Mutuel Arkéa
+ *
+ * Interroge les APIs Jira (REST) et GitLab (GraphQL) pour générer
+ * un fichier JSON consolidé de suivi des versions et composants.
+ */</span>
+
+<span class="sc-keyword">const</span> axios        = <span class="sc-fn">require</span>(<span class="sc-str">'axios'</span>);
+<span class="sc-keyword">const</span> { HttpsProxyAgent } = <span class="sc-fn">require</span>(<span class="sc-str">'https-proxy-agent'</span>);
+<span class="sc-keyword">const</span> fs            = <span class="sc-fn">require</span>(<span class="sc-str">'fs'</span>);
+
+<span class="sc-comment">// Proxy bancaire — toutes les connexions sortantes passent par là</span>
+<span class="sc-keyword">const</span> proxyAgent = <span class="sc-keyword">new</span> <span class="sc-fn">HttpsProxyAgent</span>(process.env.PROXY_URL);
+
+<span class="sc-keyword">const</span> JIRA_URL     = process.env.JIRA_URL;
+<span class="sc-keyword">const</span> JIRA_TOKEN   = process.env.JIRA_TOKEN;
+<span class="sc-keyword">const</span> GITLAB_URL   = process.env.GITLAB_URL;
+<span class="sc-keyword">const</span> GITLAB_TOKEN = process.env.GITLAB_TOKEN;
+<span class="sc-keyword">const</span> PROJECT_KEY  = process.env.JIRA_PROJECT;
+
+<span class="sc-comment">// ── JIRA — API REST ───────────────────────────────</span>
+<span class="sc-keyword">async function</span> <span class="sc-fn">getJiraData</span>() {
+  <span class="sc-keyword">const</span> config = {
+    httpsAgent: proxyAgent,
+    headers: { <span class="sc-str">'Authorization'</span>: <span class="sc-str">`Bearer <span class="sc-tpl">${JIRA_TOKEN}</span>`</span> }
+  };
+
+  <span class="sc-keyword">const</span> [versionsRes, componentsRes] = <span class="sc-keyword">await</span> Promise.<span class="sc-fn">all</span>([
+    axios.<span class="sc-fn">get</span>(<span class="sc-str">`<span class="sc-tpl">${JIRA_URL}</span>/rest/api/2/project/<span class="sc-tpl">${PROJECT_KEY}</span>/versions`</span>,   config),
+    axios.<span class="sc-fn">get</span>(<span class="sc-str">`<span class="sc-tpl">${JIRA_URL}</span>/rest/api/2/project/<span class="sc-tpl">${PROJECT_KEY}</span>/components`</span>, config)
+  ]);
+
+  <span class="sc-keyword">return</span> {
+    fixVersions: versionsRes.data.<span class="sc-fn">map</span>(v => ({ name: v.name, released: v.released, releaseDate: v.releaseDate })),
+    components:  componentsRes.data.<span class="sc-fn">map</span>(c => ({ name: c.name, description: c.description }))
+  };
+}
+
+<span class="sc-comment">// ── GITLAB — API GraphQL ──────────────────────────</span>
+<span class="sc-keyword">async function</span> <span class="sc-fn">getGitLabData</span>() {
+  <span class="sc-keyword">const</span> query = <span class="sc-str">`
+    query {
+      projects(membership: true, first: 50) {
+        nodes {
+          name
+          httpUrlToRepo
+          releases(first: 10) {
+            nodes { name tagName releasedAt }
+          }
+        }
+      }
+    }
+  `</span>;
+
+  <span class="sc-keyword">const</span> res = <span class="sc-keyword">await</span> axios.<span class="sc-fn">post</span>(
+    <span class="sc-str">`<span class="sc-tpl">${GITLAB_URL}</span>/api/graphql`</span>,
+    { query },
+    { httpsAgent: proxyAgent, headers: { <span class="sc-str">'Authorization'</span>: <span class="sc-str">`Bearer <span class="sc-tpl">${GITLAB_TOKEN}</span>`</span> } }
+  );
+
+  <span class="sc-keyword">return</span> res.data.data.projects.nodes.<span class="sc-fn">map</span>(p => ({
+    name:    p.name,
+    url:     p.httpUrlToRepo,
+    flavors: p.releases.nodes.<span class="sc-fn">map</span>(r => ({ flavor: r.name, tag: r.tagName, date: r.releasedAt }))
+  }));
+}
+
+<span class="sc-comment">// ── Génération du fichier JSON de suivi ───────────</span>
+<span class="sc-keyword">async function</span> <span class="sc-fn">run</span>() {
+  <span class="sc-keyword">const</span> jiraData   = <span class="sc-keyword">await</span> <span class="sc-fn">getJiraData</span>();
+  <span class="sc-keyword">const</span> gitlabData = <span class="sc-keyword">await</span> <span class="sc-fn">getGitLabData</span>();
+
+  <span class="sc-keyword">const</span> output = {
+    generatedAt:    <span class="sc-keyword">new</span> <span class="sc-fn">Date</span>().<span class="sc-fn">toISOString</span>(),
+    project:        PROJECT_KEY,
+    fixVersions:    jiraData.fixVersions,
+    components:     jiraData.components,
+    gitlabProjects: gitlabData
+  };
+
+  <span class="sc-keyword">const</span> filename = <span class="sc-str">`suivi_version_<span class="sc-tpl">${PROJECT_KEY}</span>_<span class="sc-tpl">${Date.now()}</span>.json`</span>;
+  fs.<span class="sc-fn">writeFileSync</span>(filename, JSON.<span class="sc-fn">stringify</span>(output, <span class="sc-keyword">null</span>, <span class="sc-num">2</span>));
+  console.<span class="sc-fn">log</span>(<span class="sc-str">`Fichier généré : <span class="sc-tpl">${filename}</span>`</span>);
+}
+
+<span class="sc-fn">run</span>().<span class="sc-fn">catch</span>(err => { console.<span class="sc-fn">error</span>(err.message); process.<span class="sc-fn">exit</span>(<span class="sc-num">1</span>); });</code></pre>
       </div>
     </div>
   </div>
@@ -279,9 +382,9 @@
       <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:36px;transition:all .3s;position:relative;overflow:hidden;" onmouseover="this.style.borderColor='var(--border2)';this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='translateY(0)'">
         <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent)"></div>
         <div style="font-size:11px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;font-family:var(--mono);">// Veille technologique</div>
-        <div style="font-family:var(--display);font-size:22px;font-weight:700;color:var(--text);margin-bottom:12px;letter-spacing:-1px;">Pentest &amp; outils offensifs</div>
-        <p style="color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:20px;">Exploration de l'écosystème Kali Linux, méthodologies de tests d'intrusion et cadre légal du pentest éthique.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;"><span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">Metasploit</span><span class="tag">OWASP</span></div>
+        <div style="font-family:var(--display);font-size:22px;font-weight:700;color:var(--text);margin-bottom:12px;letter-spacing:-1px;">Ransomwares &amp; cybersécurité défensive</div>
+        <p style="color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:20px;">Analyse des logiciels de rançon : fonctionnement technique, attaques emblématiques, stratégies de protection et recommandations ANSSI.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;"><span class="tag">Ransomware</span><span class="tag">ANSSI</span><span class="tag">Cybersécurité défensive</span><span class="tag">Chiffrement</span></div>
         <span style="font-size:12px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;">Lire la veille &rarr;</span>
       </div>
     </a>
@@ -309,6 +412,10 @@
       <a href="docs/CV_Maxim_Boileau.pdf.pdf" target="_blank" class="contact-link">
         <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
         CV
+      </a>
+      <a href="docs/Tableau_Synthese_E5_Boileau_Maxim.pdf" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Tableau E5
       </a>
       <a href="https://mail.google.com/mail/?view=cm&to=boileaumaxim94@gmail.com" class="contact-link">
         <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>

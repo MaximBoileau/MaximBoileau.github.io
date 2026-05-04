@@ -25,11 +25,11 @@
 
   <!-- TABS -->
   <div class="project-tabs reveal">
-    <button class="tab-btn active" onclick="switchTab('adds')">
+    <button class="tab-btn active" onclick="switchTab('adds', this)">
       <div class="tab-dot"></div>
       AD DS — Active Directory
     </button>
-    <button class="tab-btn" onclick="switchTab('glpi')">
+    <button class="tab-btn" onclick="switchTab('glpi', this)">
       <div class="tab-dot" style="background:var(--amber)"></div>
       GLPI — Gestion de parc
     </button>
@@ -41,19 +41,20 @@
     <div class="project-header reveal">
       <div class="project-meta">
         <span class="meta-tag accent">E6 — SISR</span>
-        <span class="meta-tag">Windows Server</span>
+        <span class="meta-tag">Windows Server 2025</span>
         <span class="meta-tag">Infrastructure</span>
         <span class="meta-tag">2024-2025</span>
       </div>
       <div class="project-name">Active Directory Domain Services</div>
-      <p class="project-desc">Déploiement et configuration d'un environnement Active Directory complet : création d'un domaine, gestion des utilisateurs, groupes, GPO et intégration de postes clients Windows.</p>
+      <p class="project-desc">Déploiement d'un environnement Active Directory complet sur Proxmox : création du domaine <strong>architech.local</strong>, deux serveurs (contrôleur de domaine + serveur de fichiers DFS), gestion des utilisateurs, GPO et réplication DFS.</p>
       <div class="skills-covered">
-        <span class="skill-tag hi">Windows Server 2019</span>
+        <span class="skill-tag hi">Windows Server 2025</span>
         <span class="skill-tag hi">Active Directory</span>
         <span class="skill-tag hi">GPO</span>
+        <span class="skill-tag hi">DFS</span>
         <span class="skill-tag">DNS</span>
         <span class="skill-tag">DHCP</span>
-        <span class="skill-tag">PowerShell</span>
+        <span class="skill-tag">Proxmox</span>
         <span class="skill-tag">Virtualisation</span>
       </div>
     </div>
@@ -79,52 +80,60 @@
         <h1>Déploiement Active Directory Domain Services</h1>
 
         <h2>1. Présentation du projet</h2>
-        <p>Ce projet a pour objectif de mettre en place une infrastructure <strong>Active Directory Domain Services (AD DS)</strong> sous Windows Server 2019 dans un environnement virtualisé. L'AD DS permet de centraliser la gestion des utilisateurs, des ordinateurs et des ressources d'un réseau d'entreprise.</p>
+        <p>Ce projet a pour objectif de mettre en place une infrastructure <strong>Active Directory Domain Services (AD DS)</strong> sous Windows Server 2025 dans un environnement virtualisé sur <strong>Proxmox VE</strong>. Deux serveurs ont été déployés : un contrôleur de domaine principal et un serveur de fichiers avec réplication DFS, tous deux membres du domaine <strong>architech.local</strong>.</p>
 
         <h2>2. Environnement technique</h2>
         <table>
           <tr><th>Composant</th><th>Détail</th></tr>
-          <tr><td>Hyperviseur</td><td>VMware Workstation / VirtualBox</td></tr>
-          <tr><td>Serveur</td><td>Windows Server 2019</td></tr>
-          <tr><td>Client</td><td>Windows 10 Pro</td></tr>
-          <tr><td>RAM serveur</td><td>4 Go minimum</td></tr>
-          <tr><td>Réseau</td><td>Host-only / NAT selon configuration</td></tr>
+          <tr><td>Hyperviseur</td><td>Proxmox VE</td></tr>
+          <tr><td>OS serveurs</td><td>Windows Server 2025</td></tr>
+          <tr><td>Domaine</td><td>architech.local</td></tr>
+          <tr><td>SRV-DC-01 (IP)</td><td>192.168.1.10</td></tr>
+          <tr><td>SRV-FIC-01 (IP)</td><td>172.16.1.1</td></tr>
+          <tr><td>Rôles installés</td><td>AD DS, DHCP, DNS, DFS Replication</td></tr>
         </table>
 
         <h2>3. Installation du rôle AD DS</h2>
-        <div class="step"><div class="step-num">// Étape 1</div><strong>Prérequis :</strong> Configurer une adresse IP statique sur le serveur et définir un nom de machine cohérent.</div>
-        <div class="step"><div class="step-num">// Étape 2</div><strong>Installation du rôle :</strong> Via le Gestionnaire de serveur → Ajouter des rôles → Services AD DS.</div>
-        <div class="step"><div class="step-num">// Étape 3</div><strong>Promotion en contrôleur de domaine :</strong> Créer une nouvelle forêt et définir le nom de domaine (ex : <code>mondomaine.local</code>).</div>
-        <div class="step"><div class="step-num">// Étape 4</div><strong>Configuration DNS :</strong> Le rôle DNS est installé automatiquement avec AD DS. Vérifier la zone de recherche directe.</div>
+        <div class="step"><div class="step-num">// Étape 1</div><strong>Prérequis :</strong> Configurer l'adresse IP statique <code>192.168.1.10</code> sur SRV-DC-01 et définir un nom de machine cohérent.</div>
+        <div class="step"><div class="step-num">// Étape 2</div><strong>Installation des rôles :</strong> Via le Gestionnaire de serveur → Ajouter des rôles → sélection de AD DS, DHCP, DNS et DFS Replication.</div>
+        <div class="step"><div class="step-num">// Étape 3</div><strong>Promotion en contrôleur de domaine :</strong> Créer une nouvelle forêt avec le nom de domaine <code>architech.local</code>.</div>
+        <div class="step"><div class="step-num">// Étape 4</div><strong>Vérification :</strong> Connexion avec le compte <code>ARCHITECH\Administrateur</code> et vérification des rôles dans le Gestionnaire de serveur.</div>
 
         <h2>4. Structure organisationnelle (OU)</h2>
         <p>Une architecture en <strong>Unités Organisationnelles (OU)</strong> a été mise en place pour refléter la structure de l'entreprise :</p>
         <ul>
+          <li>OU <code>Bureau_Etudes</code> — Utilisateurs du bureau d'études (ex : Pierre Dupond)</li>
           <li>OU <code>Direction</code> — Comptes des dirigeants</li>
           <li>OU <code>Informatique</code> — Techniciens et administrateurs</li>
-          <li>OU <code>Utilisateurs</code> — Employés standard</li>
           <li>OU <code>Ordinateurs</code> — Postes joints au domaine</li>
           <li>OU <code>Serveurs</code> — Serveurs membres</li>
         </ul>
 
         <h2>5. Gestion des GPO</h2>
-        <p>Les <strong>Group Policy Objects (GPO)</strong> permettent d'appliquer des paramètres de configuration à des utilisateurs ou ordinateurs du domaine :</p>
+        <p>Les <strong>Group Policy Objects (GPO)</strong> ont été configurées pour sécuriser l'environnement :</p>
         <ul>
-          <li>GPO <strong>Mot de passe</strong> : longueur minimale 10 caractères, complexité activée, historique 5 mots de passe</li>
-          <li>GPO <strong>Verrouillage écran</strong> : délai 10 min, déverrouillage par mot de passe</li>
-          <li>GPO <strong>Restriction logiciels</strong> : blocage de l'installation non autorisée</li>
-          <li>GPO <strong>Fond d'écran</strong> : personnalisation par département</li>
+          <li>GPO <strong>Restriction panneau de configuration</strong> : blocage de l'accès au panneau pour les utilisateurs standard</li>
+          <li>GPO <strong>Mot de passe</strong> : longueur minimale, complexité activée, historique activé</li>
+          <li>GPO <strong>Verrouillage écran</strong> : délai automatique et déverrouillage par mot de passe</li>
         </ul>
 
-        <h2>6. Jonction au domaine (client Windows)</h2>
+        <h2>6. Serveur de fichiers SRV-FIC-01 et DFS</h2>
+        <p>Un second serveur <strong>SRV-FIC-01</strong> (172.16.1.1) a été déployé sur Proxmox avec Windows Server 2025 et intégré au domaine <code>architech.local</code>. Le rôle <strong>DFS (Distributed File System)</strong> a été configuré :</p>
+        <ul>
+          <li>Espace de noms DFS : <code>\\architech.local\Plans\Projets</code></li>
+          <li>Réplication entre les deux serveurs via DFS Replication</li>
+          <li>Accès transparent aux partages depuis n'importe quel poste du domaine</li>
+        </ul>
+
+        <h2>7. Jonction au domaine</h2>
         <pre><code># Vérification de la connectivité DNS
-nslookup mondomaine.local
+nslookup architech.local
 
 # Jonction au domaine via PowerShell
-Add-Computer -DomainName "mondomaine.local" -Restart</code></pre>
+Add-Computer -DomainName "architech.local" -Restart</code></pre>
 
-        <h2>7. Résultats et compétences acquises</h2>
-        <p>Ce projet a permis de maîtriser le déploiement complet d'une infrastructure Active Directory, la gestion centralisée des identités, l'application de politiques de sécurité via GPO, et l'intégration de postes clients dans un domaine Windows.</p>
+        <h2>8. Résultats et compétences acquises</h2>
+        <p>Ce projet a permis de maîtriser le déploiement complet d'une infrastructure Active Directory multi-serveurs, la gestion centralisée des identités, l'application de politiques de sécurité via GPO, la mise en place de partages DFS répliqués, et l'administration d'un environnement virtualisé Proxmox.</p>
       </div>
     </div>
 
@@ -132,26 +141,196 @@ Add-Computer -DomainName "mondomaine.local" -Restart</code></pre>
     <div class="screenshots-section reveal">
       <div class="screenshots-title">// Captures d'écran du projet</div>
       <div class="screenshots-placeholder">
-        <div class="screenshot-slot" id="slot-adds-1">
-          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-adds-1')">
-          <div class="slot-icon">📸</div>
-          <div class="slot-label">Console AD DS<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-01.jpeg" alt="Création VM Proxmox" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Création VM — Proxmox</div>
         </div>
-        <div class="screenshot-slot" id="slot-adds-2">
-          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-adds-2')">
-          <div class="slot-icon">📸</div>
-          <div class="slot-label">Gestion des GPO<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-02.jpeg" alt="Gestionnaire de serveur" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Gestionnaire de serveur</div>
         </div>
-        <div class="screenshot-slot" id="slot-adds-3">
-          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-adds-3')">
-          <div class="slot-icon">📸</div>
-          <div class="slot-label">Structure des OU<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-03.jpeg" alt="Configuration IP statique" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Config IP statique — 192.168.1.10</div>
         </div>
-        <div class="screenshot-slot" id="slot-adds-4">
-          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-adds-4')">
-          <div class="slot-icon">📸</div>
-          <div class="slot-label">Jonction au domaine<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-04.jpeg" alt="Sélection des rôles" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Sélection des rôles (AD DS, DHCP, DNS, DFS)</div>
         </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-05.jpeg" alt="Promotion contrôleur de domaine" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Promotion en contrôleur de domaine</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-06.jpeg" alt="Options du contrôleur de domaine" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Options du contrôleur de domaine</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-07.jpeg" alt="Connexion au domaine ARCHITECH" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Connexion ARCHITECH\Administrateur</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-08.jpeg" alt="Rôles installés" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Rôles installés (AD DS, DHCP, DNS, DFS)</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-09.jpeg" alt="OU Bureau_Etudes" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">OU Bureau_Etudes — AD Users &amp; Computers</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-10.jpeg" alt="Compte utilisateur Pierre Dupond" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Compte utilisateur Pierre Dupond</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-11.jpeg" alt="GPO restriction panneau" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">GPO — Restriction panneau de configuration</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-12.jpeg" alt="Création VM serveur de fichiers" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Création VM SRV-FIC-01</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-13.jpeg" alt="Configuration IP SRV-FIC-01" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Config IP SRV-FIC-01 — 172.16.1.1</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-14.jpeg" alt="Sélection OS Proxmox" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Sélection OS — Windows Server 2025</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-15.jpeg" alt="Installation des rôles SRV-FIC-01" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Installation des rôles — SRV-FIC-01</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-16.jpeg" alt="Progression installation" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Progression de l'installation</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-17.jpeg" alt="Promotion SRV-FIC-01" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Promotion SRV-FIC-01 — architech.local</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-18.jpeg" alt="DFS namespace" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">DFS — \\architech.local\Plans\Projets</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-19.jpeg" alt="Capture AD DS 19" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Capture AD DS — 19</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-20.jpeg" alt="Capture AD DS 20" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Capture AD DS — 20</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-21.jpeg" alt="Capture AD DS 21" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Capture AD DS — 21</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-22.jpeg" alt="Capture AD DS 22" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Capture AD DS — 22</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-23.jpeg" alt="Capture AD DS 23" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Capture AD DS — 23</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-24.jpeg" alt="Capture AD DS 24" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Capture AD DS — 24</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-25.jpeg" alt="Capture AD DS 25" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Capture AD DS — 25</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-26.jpeg" alt="Capture AD DS 26" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Capture AD DS — 26</div>
+        </div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/adds-27.jpeg" alt="Capture AD DS 27" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Capture AD DS — 27</div>
+        </div>
+
       </div>
     </div>
 
@@ -249,14 +428,10 @@ FLUSH PRIVILEGES;</code></pre>
           <li>Configuration des <strong>niveaux de priorité</strong> (très haute, haute, moyenne, basse)</li>
           <li>Définition des <strong>techniciens assignés</strong> par catégorie</li>
           <li>Mise en place des <strong>notifications email</strong> automatiques</li>
-          <li>Création du <strong>catalogue de services</strong></li>
         </ul>
 
-        <h2>7. Inventaire avec FusionInventory</h2>
-        <p>Le plugin <strong>FusionInventory</strong> a été intégré pour automatiser l'inventaire du parc informatique : détection automatique des machines, remontée des informations matérielles et logicielles vers GLPI.</p>
-
-        <h2>8. Résultats et compétences acquises</h2>
-        <p>Ce projet a permis de maîtriser le déploiement d'une solution ITSM open source, la configuration d'une stack LAMP sous Linux, la gestion d'un système de ticketing et l'inventaire automatisé d'un parc informatique.</p>
+        <h2>7. Résultats et compétences acquises</h2>
+        <p>Ce projet a permis de maîtriser le déploiement d'une solution ITSM open source, la configuration d'une stack LAMP sous Linux, la gestion d'un système de ticketing et la prise en main de l'interface d'administration GLPI.</p>
       </div>
     </div>
 
@@ -264,31 +439,32 @@ FLUSH PRIVILEGES;</code></pre>
     <div class="screenshots-section reveal">
       <div class="screenshots-title">// Captures d'écran du projet</div>
       <div class="screenshots-placeholder">
-        <div class="screenshot-slot" id="slot-glpi-1">
-          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-glpi-1')">
-          <div class="slot-icon">📸</div>
-          <div class="slot-label">Dashboard GLPI<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/glpi-01.jpeg" alt="Assistant installation GLPI" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Assistant d'installation GLPI</div>
         </div>
-        <div class="screenshot-slot" id="slot-glpi-2">
-          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-glpi-2')">
-          <div class="slot-icon">📸</div>
-          <div class="slot-label">Gestion des tickets<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
+
+        <div class="screenshot-item">
+          <div class="screenshot-slot">
+            <img src="img/glpi-02.jpeg" alt="Tableau de bord GLPI" onclick="openLightbox(this)">
+          </div>
+          <div class="screenshot-caption">Tableau de bord GLPI</div>
         </div>
-        <div class="screenshot-slot" id="slot-glpi-3">
-          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-glpi-3')">
-          <div class="slot-icon">📸</div>
-          <div class="slot-label">Inventaire parc<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
-        </div>
-        <div class="screenshot-slot" id="slot-glpi-4">
-          <input type="file" accept="image/*" onchange="loadScreenshot(this, 'slot-glpi-4')">
-          <div class="slot-icon">📸</div>
-          <div class="slot-label">Configuration<br><span style="font-size:10px;opacity:.6">Cliquer pour ajouter</span></div>
-        </div>
+
       </div>
     </div>
 
   </div>
 
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightbox-img" src="" alt="">
 </div>
 
 <footer>
